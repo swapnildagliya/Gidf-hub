@@ -256,12 +256,15 @@
 
   /* ---------- native video hero (text-free loop) ---------- */
   const vh = document.querySelector('.hero-video[data-vsrc]');
-  if (vh && !reduced && !saveData && matchMedia('(min-width: 700px)').matches) {
+  if (vh && !reduced && !saveData) {
+    // Phones get the vertical, lighter cut (owner 28 Nov 2026: video on phones too); wider screens the 16:9 one.
+    const phone = matchMedia('(max-width: 699px)').matches && vh.dataset.vsrcMobile;
     const make = () => {
       const v = document.createElement('video');
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
       v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
-      v.src = vh.dataset.vsrc;
+      v.src = phone ? vh.dataset.vsrcMobile : vh.dataset.vsrc;
       v.addEventListener('canplay', () => {
         v.play().then(() => vh.classList.add('playing')).catch(() => {});
       }, { once: true });
