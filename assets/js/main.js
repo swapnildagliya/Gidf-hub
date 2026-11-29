@@ -264,8 +264,10 @@
     const phone = matchMedia('(max-width: 699px)').matches && vh.dataset.vsrcMobile;
     const make = () => {
       const v = document.createElement('video');
-      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
-      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.autoplay = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('autoplay', '');
+      // iOS pauses a muted video that is off screen; start it again whenever the hero is back in view
+      new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && v.paused && v.readyState >= 3) v.play().then(() => vh.classList.add('playing')).catch(() => {}); })).observe(vh);
       v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
       v.src = phone ? vh.dataset.vsrcMobile : vh.dataset.vsrc;
       // canplaythrough, not canplay: start only when the browser expects to play without stalling; the poster shows until then (29 Nov 2026)

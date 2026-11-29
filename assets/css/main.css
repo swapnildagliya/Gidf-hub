@@ -735,7 +735,7 @@ section > .container, section > .container-wide { position: relative; z-index: 1
 .pt-cap > em { padding-top: 0.35rem; font: 700 0.75rem/1 var(--font-body); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--marigold); } /* dq-allow: label under 14px, D-060 */
 @media (hover: hover) { .pt:hover .pt-photo { border-color: var(--marigold); } .pt:hover .pt-photo img { transform: scale(1.05); } }
 .faculty-credits { text-align: center; margin: 2rem auto 0; max-width: 60rem; font-size: 0.8rem; color: var(--cream-55); }
-@media (max-width: 700px) { .pgrid { gap: 1.6rem 1rem; } .pt { flex: 0 1 calc(33.333% - 0.7rem); gap: 0.6rem; } .pt-photo { width: 100%; } .pt-cap > b { font-size: 1rem; } .pt-cap > i { font-size: 0.8125rem; } .pt-cap > em { font-size: 0.6875rem; } } /* dq-allow: phone labels, D-060 */
+@media (max-width: 700px) { .pgrid { gap: 1.6rem 1rem; } .pt { flex: 0 1 calc(33.333% - 0.7rem); gap: 0.6rem; } .pt-photo { width: 100%; } .pt-cap > b { font-size: 1rem; } .pt-cap > i { font-size: 0.875rem; } .pt-cap > em { font-size: 0.75rem; } } /* dq-allow: phone labels, D-060 */
 .faculty-more { text-align: center; margin: 1.8rem auto 0; max-width: none; font-size: 1.1rem; color: var(--cream-70); }
 .faculty-more a { color: var(--marigold); text-decoration: underline; text-underline-offset: 4px; }
 /* dialog: fade + slight lift (220 ms), backdrop fades; close reverses (display/overlay transition keeps it painted while leaving) */
@@ -791,12 +791,14 @@ html:not(.js) .fd-close { display: none; }
 @media (max-width: 699px) { .nav-text { display: none; } }
 /* variant 3: hero single primary button, secondary actions as text links */
 .hero-links { display: flex; gap: 1.4rem; flex-wrap: wrap; margin: 1.1rem 0 0; }
-.hero-links a { color: var(--cream); font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--cream-55); }
+.hero-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--cream-55); }
 .hero-links a:hover { text-decoration-color: var(--marigold); }
 /* page-wide language switch (header). Pill look comes from .pass-lang */
 .lang-switch { margin-right: 0.3rem; }
 .lang-switch button { min-width: 40px; padding: 0 0.7rem; }
 @media (max-width: 699px) { .lang-switch button { min-width: 38px; min-height: 40px; padding: 0 0.55rem; } .site-nav > div > .btn-gold { display: none; } }
+/* hero edition line: on phones the date goes on its own line instead of leaving a stranded dot (29 Nov 2026) */
+@media (max-width: 699px) { .hero-ed .sep { display: none; } .hero-ed .hd { display: block; } }
 
 /* PASS:START — GIDF 2027 Full Festival Pass, built by GIDF/2027/Website/pass/build-pass.py */
 .pass-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -869,7 +871,7 @@ html:not(.js) .pass-lang { display: none; }
 .pass-day h4 { margin: 0 0 0.4rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--cream-55); font-family: var(--font-display); font-weight: 500; font-size: 1.35rem; letter-spacing: 0; text-transform: none; color: var(--cream); }
 .pass-day ul { list-style: none; margin: 0; padding: 0; }
 .pass-day li { display: grid; grid-template-columns: 6.6rem 1fr; gap: 0.7rem; padding: 0.65rem 0.6rem; color: var(--cream); font-size: 1rem; line-height: 1.45; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
-.pass-day li > span { color: var(--cream-70); }
+.pass-day li > span { color: var(--cream-70); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pass-day li.is-in { border-left-color: var(--marigold); background: rgba(240,180,42,0.07); }
 .pass-day li.is-out { color: var(--cream-70); }
 .pass-tag { display: inline-block; margin-top: 0.35rem; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; } /* dq-allow: label under 14px, D-060 */
@@ -886,7 +888,7 @@ html:not(.js) .pass-lang { display: none; }
 @media (max-width: 699px) {
   .pass-tiles li { min-height: 8.5rem; padding: 1.1rem 1rem; }
   .pass-ladder li { min-width: 0; padding-right: 0.9rem; margin-right: 1.2rem; }
-  .pass-day li { grid-template-columns: 5.6rem 1fr; }
+  .pass-day li { grid-template-columns: 6.6rem minmax(0,1fr); }
 }
 .js .pass-copy .rv { transition: opacity 800ms var(--ease-sys), transform 900ms var(--ease-sys); transition-delay: var(--rv-d, 0ms); }
 .js .pass-tiles li.rv { transition-delay: calc(var(--rv-d, 0ms) + 180ms); }
