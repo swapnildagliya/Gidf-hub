@@ -721,158 +721,47 @@ section > .container, section > .container-wide { position: relative; z-index: 1
 .faq-a { padding: 0 2.6rem 1.5rem 0; }
 .faq-a p { font-size: 1rem; color: var(--cream-70); max-width: 64ch; }
 
-/* ── Faculty (GIDF 2027) — markup built by GIDF/2027/Website/faculty/build-faculty.py; portrait tiles + <dialog> bios ── */
+/* FACULTY:START — built by GIDF/2027/Website/faculty/build-faculty.py from faculty/faculty.css; portrait tiles + <dialog> bios */
+:root { --ease-sys: cubic-bezier(0.22, 0.61, 0.36, 1); --ease-ui: cubic-bezier(0.32, 0.72, 0, 1); }
 .pgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 2.2rem; }
-.pt { position: relative; border: 0; padding: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 4.4; background: var(--void-2); cursor: pointer; text-align: left; font: inherit; color: var(--cream); transition: transform 300ms var(--ease); }
-.pt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pt:hover { transform: translateY(-3px); }
+.pt { position: relative; border: 0; padding: 0; border-radius: 0; overflow: hidden; aspect-ratio: 3 / 4.4; background: var(--void-2); cursor: pointer; text-align: left; font: inherit; color: var(--cream); }
+.pt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-sys); }
 .pt:focus-visible { outline: 2px solid var(--marigold); outline-offset: 3px; }
-.pt-txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 16px 16px; background: linear-gradient(transparent, rgba(0,0,0,0.85) 55%); display: flex; flex-direction: column; gap: 4px; }
+.pt-txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 16px 16px; background: linear-gradient(transparent, rgba(0,0,0,0.85) 55%); display: flex; flex-direction: column; gap: 4px; transition: transform 450ms var(--ease-sys); }
 .pt-txt b { font: 500 1.3rem/1.15 var(--font-display); }
 .pt-txt i { font: 400 0.9rem/1.35 var(--font-body); font-style: normal; color: var(--cream-70); }
-.pt-txt em { font: 700 0.75rem/1 var(--font-body); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--marigold); margin-top: 8px; }
+.pt-txt em { font: 700 0.75rem/1 var(--font-body); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--marigold); margin-top: 8px; } /* dq-allow: label under 14px, D-060 */
+@media (hover: hover) { .pt:hover img, .pt:focus-visible img { transform: scale(1.03); } .pt:hover .pt-txt, .pt:focus-visible .pt-txt { transform: translateY(-4px); } }
 @media (max-width: 1100px) { .pgrid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 700px) { .pgrid { grid-template-columns: 1fr 1fr; gap: 10px; } .pt:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 11; } .pt-txt { padding: 48px 12px 12px; } .pt-txt b { font-size: 1.1rem; } .pt-txt i { font-size: 0.85rem; } }
-.faculty-dialog { margin: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--void-2); color: var(--cream); padding: 0; width: min(56rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; }
-.faculty-dialog::backdrop { background: rgba(8,5,3,0.82); }
-.fd-close { position: sticky; top: 0.6rem; display: block; margin: 0.6rem 0.6rem -44px auto; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(14,11,8,0.85); color: var(--cream); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+/* dialog: fade + slight lift (220 ms), backdrop fades; close reverses (display/overlay transition keeps it painted while leaving) */
+.faculty-dialog { margin: auto; border: 1px solid var(--line); border-radius: 0; background: var(--void-2); color: var(--cream); padding: 0; width: min(56rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain;
+  opacity: 0; transform: translateY(12px) scale(0.985);
+  transition: opacity 220ms var(--ease-ui), transform 220ms var(--ease-ui), overlay 220ms allow-discrete, display 220ms allow-discrete; }
+.faculty-dialog[open] { opacity: 1; transform: none; }
+@starting-style { .faculty-dialog[open] { opacity: 0; transform: translateY(12px) scale(0.985); } }
+.faculty-dialog::backdrop { background: rgba(8,5,3,0); transition: background 220ms var(--ease-ui), overlay 220ms allow-discrete, display 220ms allow-discrete; }
+.faculty-dialog[open]::backdrop { background: rgba(8,5,3,0.82); }
+@starting-style { .faculty-dialog[open]::backdrop { background: rgba(8,5,3,0); } }
+.fd-close { position: sticky; top: 0.6rem; display: block; margin: 0.6rem 0.6rem -44px auto; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(14,11,8,0.85); color: var(--cream); font-size: 1.6rem; line-height: 1; cursor: pointer; transition: border-color 200ms var(--ease-ui); }
+.fd-close:hover { border-color: var(--marigold); }
 .fd-close:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
 .fd-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.6rem; padding: 1rem; }
-.fd-photo { margin: 0; border-radius: calc(var(--r-lg) - 0.5rem); overflow: hidden; background: var(--void-3); align-self: start; aspect-ratio: 3 / 4; }
+.fd-photo { margin: 0; border-radius: 0; overflow: hidden; background: var(--void-3); align-self: start; aspect-ratio: 3 / 4; }
 .fd-photo img { width: 100%; height: 100%; object-fit: cover; }
 .fd-text { padding: 0.8rem 1rem 1rem 0; }
 @media (max-width: 700px) { .fd-body { grid-template-columns: 1fr; gap: 1rem; } .fd-photo { aspect-ratio: 4 / 3; } .fd-text { padding: 0 0.4rem 1rem; } }
 html.dialog-open { overflow: hidden; }
-.faculty-credit { margin-top: 1.2rem; font-size: 0.8rem; color: var(--cream-38); }
-.faculty-soon { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-38); }
+.faculty-credit { margin-top: 1.2rem; font-size: 0.8rem; color: var(--cream-55); }
+.faculty-soon { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-55); } /* dq-allow: label under 14px, D-060 */
 .faculty-name { font-family: var(--font-display); font-size: 1.9rem; color: var(--cream); margin: 0 0 0.6rem; }
 .faculty-short { color: var(--cream-70); font-size: 1.02rem; line-height: 1.6; margin: 0 0 0.4rem; }
-.faculty-dialog strong { color: var(--cream); font-weight: 600; }
+.faculty-dialog strong { color: var(--cream); font-weight: 500; }
 .faculty-dialog em { font-style: italic; color: var(--cream); }
 .faculty-block { border-top: 1px solid var(--line); padding-top: 0.8rem; margin-top: 0.8rem; }
-.faculty-block h4 { font-family: var(--font-body); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--marigold); margin: 0 0 0.35rem; }
+.faculty-block h4 { font-family: var(--font-body); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--marigold); margin: 0 0 0.35rem; } /* dq-allow: label under 14px, D-060 */
 .faculty-block p { color: var(--cream-70); font-size: 0.98rem; line-height: 1.6; margin: 0; }
-.pass-steps { list-style: none; counter-reset: ps; margin: 1.4rem 0 0.8rem; padding: 0; display: grid; gap: 1rem; }
-.pass-steps li { counter-increment: ps; display: grid; grid-template-columns: 2.2rem 1fr; column-gap: 0.8rem; align-items: start; color: var(--cream-70); line-height: 1.5; }
-.pass-steps li::before { content: counter(ps); grid-row: 1; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--marigold); color: var(--marigold); display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; }
-.pass-steps li > span { align-self: center; }
-.pass-steps .btn { grid-column: 2; margin-top: 0.8rem; justify-self: start; }
-.pass-steps { list-style: none; counter-reset: ps; margin: 1.4rem 0 0.8rem; padding: 0; display: grid; gap: 1rem; }
-.pass-steps li { counter-increment: ps; display: grid; grid-template-columns: 2.2rem 1fr; column-gap: 0.8rem; align-items: start; color: var(--cream-70); line-height: 1.5; }
-.pass-steps li::before { content: counter(ps); grid-row: 1; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--marigold); color: var(--marigold); display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; }
-.pass-steps li > span { align-self: center; }
-.pass-included { margin-top: 1.8rem; max-width: 46rem; }
-.pass-included h3 { font-size: 1.2rem; color: var(--cream); margin: 0 0 0.6rem; }
-.pass-yes, .pass-no { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; color: var(--cream-70); line-height: 1.5; }
-.pass-yes li { padding-left: 1.7rem; position: relative; color: var(--cream); }
-.pass-yes li::before { content: "✓"; position: absolute; left: 0; color: var(--marigold); font-weight: 700; }
-.pass-notinc { margin: 1rem 0 0.4rem; color: var(--cream-70); }
-.pass-no li { padding-left: 1.7rem; position: relative; }
-.pass-no li::before { content: "–"; position: absolute; left: 0.4rem; color: var(--cream-38); }
-.pass-now { display: none; margin-left: 0.4rem; padding: 0.12rem 0.55rem; border-radius: 999px; background: var(--marigold); color: #0E0B08; font: 700 0.7rem/1.4 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; vertical-align: middle; }
-.pass-prices li.is-now .pass-now { display: inline-block; }
-.pass-prices li.is-now { color: var(--cream); }
-.pass-open-now { margin-top: 1.2rem; color: var(--marigold); font-weight: 600; }
-.pass-open-now[hidden], .pass-opens[hidden] { display: none; }
-.pass-card .btn.pass-book { display: flex; width: 100%; justify-content: center; margin-top: 1.2rem; min-height: 64px; font-size: 1.1rem; }
-.pass-small a { color: var(--marigold); text-decoration: underline; text-underline-offset: 3px; }
-
-/* PASS:START — GIDF 2027 Full Festival Pass, built by GIDF/2027/Website/pass/build-pass.py */
-.pass-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.pass-lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem; gap: 0.2rem; }
-.pass-lang button { min-height: 44px; min-width: 44px; padding: 0 0.9rem; border: 0; border-radius: 999px; background: transparent; color: var(--cream-70); font: inherit; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; }
-.pass-lang button[aria-pressed="true"] { background: var(--marigold); color: #1a1207; }
-.pass-lang button:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
-.pass-copy { display: none; }
-.pass-copy.is-on { display: block; }
-html:not(.js) .pass-copy[data-lang="en"] { display: block; }
-html:not(.js) .pass-lang { display: none; }
-.pass-copy h2 { margin-top: 0.6rem; }
-.pass-copy .lede { margin-top: 1rem; }
-/* hierarchy: price (focal) > included tiles > booking steps > timetable */
-.pass-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1rem, 2.4vw, 1.8rem); margin-top: 2.2rem; align-items: stretch; }
-.pass-price .bezel-core { padding: clamp(1.6rem, 3vw, 2.4rem); height: 100%; display: flex; flex-direction: column; }
-.pf-eyebrow, .pi-eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-70); margin: 0; }
-.pf-feature { margin-top: 1rem; }
-.pf-step { display: none; }
-.pf-step.is-now { display: block; }
-.pf-big { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(4.6rem, 11vw, 7.4rem); line-height: 0.95; letter-spacing: -0.03em; color: var(--marigold); }
-.pf-label { margin: 0.8rem 0 0; font-size: 1.05rem; line-height: 1.5; color: var(--cream); max-width: 30rem; }
-.pass-ladder { list-style: none; margin: auto 0 0; padding: 1.6rem 0 0; display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 0.4rem 0; }
-.pass-ladder li { position: relative; padding: 0.7rem 1.4rem 0.7rem 0; display: grid; gap: 0.15rem; color: var(--cream-70); border-top: 2px solid var(--line); margin-right: 1.4rem; min-width: 5.2rem; }
-.pass-ladder li b { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; color: var(--cream-70); }
-.pass-ladder li span { font-size: 0.95rem; }
-.pass-ladder li::after { content: "→"; position: absolute; right: -1.3rem; top: 0.95rem; color: rgba(250,246,238,0.5); }
-.pass-ladder li:last-child::after { content: none; }
-.pass-ladder li.is-past { border-top-color: rgba(250,246,238,0.25); }
-.pass-ladder li.is-past b, .pass-ladder li.is-past span { text-decoration: line-through; color: rgba(250,246,238,0.6); }
-.pass-ladder li[hidden] { display: none; }
-.pass-exact { margin-top: 1rem; font-size: 0.95rem; }
-.pass-inc { display: flex; flex-direction: column; gap: 0.9rem; }
-.pass-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-.pass-tiles li { background: var(--cream); color: #14100b; border-radius: var(--r-lg); padding: 1.3rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; min-height: 9.5rem; }
-.pass-tiles b { font-family: var(--font-display); font-weight: 500; font-size: 1.45rem; line-height: 1.15; color: #14100b; }
-.pass-tiles span { font-size: 1rem; font-weight: 600; color: #5a4a2a; margin-top: auto; }
-.pt-ico { width: 2.1rem; height: 2.1rem; color: #b57a00; flex: none; }
-.pi-not { margin-top: 0.8rem; }
-.pass-no { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-.pass-no li { color: rgba(250,246,238,0.7); font-size: 1rem; line-height: 1.5; padding-left: 1.1rem; position: relative; }
-.pass-no li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.45rem; height: 2px; background: rgba(250,246,238,0.5); }
-/* booking */
-.pass-book-area { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
-.pass-status { display: flex; align-items: center; gap: 0.65rem; margin: 0 0 1rem; font-weight: 600; color: var(--cream-70); font-size: 1.05rem; }
-.pass-status .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #8d8981; flex: none; }
-.pass-status.is-open { color: var(--marigold); }
-.pass-status.is-open .dot { background: var(--marigold); box-shadow: 0 0 0 4px rgba(240,180,42,0.2); }
-.pass-status[hidden], .pass-opens[hidden], .pass-open-now[hidden] { display: none; }
-.pass-stepcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; position: relative; }
-.pass-stepcard { display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; align-items: start; padding: clamp(1.3rem, 2.4vw, 1.9rem); border: 1px solid var(--line); background: var(--void-2); }
-.pass-stepcard:first-child { border-radius: var(--r-lg) 0 0 var(--r-lg); border-right: 0; }
-.pass-stepcard:last-child { border-radius: 0 var(--r-lg) var(--r-lg) 0; border-color: rgba(240,180,42,0.55); background: linear-gradient(180deg, rgba(240,180,42,0.1), var(--void-2) 70%); }
-.pass-stepcard:first-child::after { content: "→"; position: absolute; left: 50%; top: 2rem; transform: translateX(-50%); width: 2rem; height: 2rem; border-radius: 50%; background: var(--void); border: 1px solid var(--line); display: grid; place-items: center; color: var(--marigold); z-index: 1; }
-.sc-n { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1.5px solid var(--marigold); color: var(--marigold); display: grid; place-items: center; font-weight: 700; font-size: 1.1rem; }
-.pass-stepcard:last-child .sc-n { background: var(--marigold); color: #14100b; }
-.pass-stepcard h3 { font-size: 1.35rem; color: var(--cream); margin: 0.2rem 0 0.4rem; }
-.pass-stepcard p { margin: 0 0 0.9rem; color: var(--cream-70); font-size: 1.02rem; line-height: 1.5; }
-.pass-stepcard .btn { margin-top: 0.6rem; }
-.pass-stepcard .pass-small { margin: 0.8rem 0 0; font-size: 0.95rem; }
-.btn.pass-book { display: flex; width: 100%; justify-content: center; min-height: 68px; font-size: 1.2rem; margin-top: 0.8rem; }
-.btn.pass-id { min-height: 48px; }
-.pass-small { color: var(--cream-70); font-size: 0.95rem; line-height: 1.6; margin-top: 1rem; }
-.pass-small a { color: var(--marigold); text-decoration: underline; text-underline-offset: 3px; }
-/* timetable */
-.pass-week { margin-top: clamp(2rem, 4vw, 3.2rem); }
-.pass-week h3 { font-size: 1.6rem; color: var(--cream); margin: 0; }
-.pass-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.9rem, 2vw, 1.4rem); margin-top: 1.4rem; align-items: start; }
-.pass-day { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.3rem 1.2rem 1rem; background: var(--void-2); }
-.pass-day h4 { margin: 0 0 0.8rem; padding-bottom: 0.7rem; border-bottom: 2px solid var(--marigold); font-family: var(--font-display); font-weight: 500; font-size: 1.35rem; letter-spacing: 0; text-transform: none; color: var(--cream); }
-.pass-day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
-.pass-day li { display: grid; grid-template-columns: 6.6rem 1fr; gap: 0.7rem; padding: 0.5rem 0.6rem; color: var(--cream); font-size: 1rem; line-height: 1.45; border-left: 3px solid transparent; }
-.pass-day li > span { color: var(--cream-70); }
-.pass-day li.is-in { border-left-color: var(--marigold); background: rgba(240,180,42,0.08); border-radius: 0 0.5rem 0.5rem 0; }
-.pass-day li.is-out { color: rgba(250,246,238,0.7); }
-.pass-tag { display: inline-block; margin-top: 0.35rem; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.pass-day li.is-in .pass-tag { background: var(--marigold); color: #14100b; display: table; }
-.pass-day li.is-out .pass-tag { border: 1px solid rgba(250,246,238,0.45); color: rgba(250,246,238,0.75); display: table; }
-/* phone sticky bar */
-.pass-sticky { display: none; }
-@media (max-width: 699px) {
-  .pass-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; justify-content: center; align-items: center; min-height: 60px; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: var(--marigold); color: #14100b; font-weight: 700; font-size: 1.1rem; text-decoration: none; transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease), visibility 0s 300ms; box-shadow: 0 -8px 24px rgba(0,0,0,0.45); }
-  .pass-sticky.is-on { transform: none; visibility: visible; transition: transform 300ms var(--ease); }
-  .site-footer { padding-bottom: 4.5rem; }
-}
-@media (prefers-reduced-motion: reduce) { .pass-sticky, .pass-sticky.is-on { transition: none; } }
-@media (max-width: 980px) { .pass-top { grid-template-columns: 1fr; } .pass-days { grid-template-columns: 1fr; } }
-@media (max-width: 699px) {
-  .pass-stepcards { grid-template-columns: 1fr; gap: 0.9rem; }
-  .pass-stepcard:first-child, .pass-stepcard:last-child { border-radius: var(--r-lg); border-right: 1px solid var(--line); }
-  .pass-stepcard:last-child { border-right-color: rgba(240,180,42,0.55); }
-  .pass-stepcard:first-child::after { content: "↓"; left: 2.6rem; top: auto; bottom: -1.45rem; transform: none; }
-  .pass-tiles li { min-height: 8.5rem; padding: 1.1rem 1rem; } .pass-tiles b { font-size: 1.25rem; }
-  .pass-ladder li { min-width: 0; padding-right: 0.9rem; margin-right: 1.2rem; }
-  .pass-day li { grid-template-columns: 5.6rem 1fr; }
-}
-/* PASS:END */
+/* FACULTY:END */
 
 /* Hero legibility (29 Nov 2026): dark panel behind the text on the left, dancers framed right in the video. Phone: text sits over the lower half, so darken bottom-up. */
 .hero-scrim--left{background:
@@ -887,3 +776,104 @@ html:not(.js) .pass-lang { display: none; }
   .hero h1{font-size:clamp(2.4rem,11vw,3.1rem)}
   .hero .btn-ghost{padding-top:.55rem;padding-bottom:.55rem;font-size:.9rem}
 }
+
+/* PASS:START — GIDF 2027 Full Festival Pass, built by GIDF/2027/Website/pass/build-pass.py */
+.pass-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.pass-lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem; gap: 0.2rem; }
+.pass-lang button { min-height: 44px; min-width: 44px; padding: 0 0.9rem; border: 0; border-radius: 999px; background: transparent; color: var(--cream-70); font: inherit; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; } /* dq-allow: label under 14px, D-060 */
+.pass-lang button[aria-pressed="true"] { background: var(--marigold); color: var(--void); }
+.pass-lang button:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
+.pass-copy { display: none; }
+.pass-copy.is-on { display: block; }
+html:not(.js) .pass-copy[data-lang="en"] { display: block; }
+html:not(.js) .pass-lang { display: none; }
+.pass-copy h2 { margin-top: 0.6rem; }
+/* hierarchy: price (focal) > included tiles > booking steps > timetable */
+.pass-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1rem, 2.4vw, 1.8rem); margin-top: 2.2rem; align-items: stretch; }
+.pass-price .bezel-core { padding: clamp(1.6rem, 3vw, 2.4rem); height: 100%; display: flex; flex-direction: column; }
+.pf-eyebrow, .pi-eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-70); margin: 0; } /* dq-allow: label under 14px, D-060 */
+.pf-feature { margin-top: 1rem; }
+.pf-step { display: none; }
+.pf-step.is-now { display: block; }
+.pf-big { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(4.6rem, 11vw, 7.4rem); line-height: 0.95; letter-spacing: -0.03em; color: var(--marigold); }
+.pf-label { margin: 0.8rem 0 0; font-size: 1.05rem; line-height: 1.5; color: var(--cream); max-width: 30rem; }
+.pass-ladder { list-style: none; margin: auto 0 0; padding: 1.6rem 0 0; display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 0.4rem 0; }
+.pass-ladder li { position: relative; padding: 0.7rem 1.4rem 0.7rem 0; display: grid; gap: 0.15rem; color: var(--cream-70); margin-right: 1.4rem; min-width: 5.2rem; }
+.pass-ladder li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--line-2); transform-origin: left; transition: transform 700ms var(--ease-sys) calc(350ms + var(--k, 0) * 150ms); }
+.pass-ladder li:nth-child(2)::before { --k: 1; }
+.js .pass-price:not(.in) .pass-ladder li::before { transform: scaleX(0); }
+.pass-ladder li b { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; color: var(--cream-70); }
+.pass-ladder li span { font-size: 0.95rem; }
+.pass-ladder li::after { content: "→"; position: absolute; right: -1.3rem; top: 0.95rem; color: var(--cream-55); }
+.pass-ladder li:last-child::after { content: none; }
+.pass-ladder li.is-past::before { background: var(--line); }
+.pass-ladder li.is-past b, .pass-ladder li.is-past span { text-decoration: line-through; color: var(--cream-55); }
+.pass-ladder li[hidden] { display: none; }
+.pass-exact { margin-top: 1rem; font-size: 0.95rem; }
+.pass-inc { display: flex; flex-direction: column; gap: 0.9rem; }
+.pass-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.pass-tiles li { background: var(--cream); color: var(--void); border-radius: 0; padding: 1.3rem 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; min-height: 9.5rem; }
+.js .pass-tiles li.rv { transition-delay: calc(var(--rv-d, 0ms) + 180ms); }
+.pt-num { font-family: var(--font-display); font-weight: 400; font-size: clamp(3.6rem, 6vw, 4.8rem); line-height: 0.9; color: var(--void); letter-spacing: -0.02em; }
+.pt-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.7rem, 3vw, 2.1rem); line-height: 1.05; color: var(--void); }
+.pass-tiles span { font-size: 1.05rem; font-weight: 500; color: rgba(14,11,8,0.72); margin-top: auto; }
+.pi-not { margin-top: 0.8rem; }
+.pass-no { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.pass-no li { color: var(--cream-70); font-size: 1rem; line-height: 1.5; padding-left: 1.1rem; position: relative; }
+.pass-no li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.45rem; height: 2px; background: var(--cream-55); }
+/* booking */
+.pass-book-area { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
+.pass-status { display: flex; align-items: center; gap: 0.65rem; margin: 0 0 1rem; font-weight: 500; color: var(--cream-70); font-size: 1.05rem; }
+.pass-status .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--cream-55); flex: none; }
+.pass-status.is-open { color: var(--marigold); }
+.pass-status.is-open .dot { background: var(--marigold); }
+.pass-status[hidden], .pass-opens[hidden], .pass-open-now[hidden] { display: none; }
+.pass-stepcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; position: relative; }
+.pass-stepcard { display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; align-items: start; padding: clamp(1.3rem, 2.4vw, 1.9rem); border: 1px solid var(--line); background: var(--void-2); }
+.pass-stepcard:first-child { border-radius: 0; border-right: 0; }
+.pass-stepcard:last-child { border-radius: 0; border-color: var(--marigold); }
+.pass-stepcard:first-child::after { content: "→"; position: absolute; left: 50%; top: 2rem; transform: translateX(-50%); width: 2rem; height: 2rem; border-radius: 50%; background: var(--void); border: 1px solid var(--line); display: grid; place-items: center; color: var(--marigold); z-index: 1; }
+.sc-n { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1.5px solid var(--marigold); color: var(--marigold); display: grid; place-items: center; font-weight: 500; font-size: 1.1rem; }
+.pass-stepcard:last-child .sc-n { background: var(--marigold); color: var(--void); }
+.pass-stepcard h3 { font-size: 1.35rem; color: var(--cream); margin: 0.2rem 0 0.4rem; }
+.pass-stepcard p { margin: 0 0 0.9rem; color: var(--cream-70); font-size: 1.02rem; line-height: 1.5; }
+.pass-stepcard .btn { margin-top: 0.6rem; }
+.pass-stepcard .pass-small { margin: 0.8rem 0 0; font-size: 0.95rem; }
+.btn.pass-book { display: flex; width: 100%; justify-content: center; min-height: 68px; font-size: 1.2rem; margin-top: 0.8rem; }
+.btn.pass-book:active { transform: scale(0.98); transition-duration: 120ms; }
+.btn.pass-book .btn-orb { transition: transform 300ms var(--ease-ui); }
+@media (hover: hover) { .btn.pass-book:hover .btn-orb { transform: translateX(5px); } }
+.btn.pass-id { min-height: 48px; }
+.pass-small { color: var(--cream-70); font-size: 0.95rem; line-height: 1.6; margin-top: 1rem; }
+.pass-small a { color: var(--marigold); text-decoration: underline; text-underline-offset: 3px; }
+/* timetable: light, hairline dividers */
+.pass-week { margin-top: clamp(2rem, 4vw, 3.2rem); }
+.pass-week h3 { font-size: 1.6rem; color: var(--cream); margin: 0; }
+.pass-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.6rem); margin-top: 1.4rem; align-items: start; }
+.pass-day h4 { margin: 0 0 0.4rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--cream-55); font-family: var(--font-display); font-weight: 500; font-size: 1.35rem; letter-spacing: 0; text-transform: none; color: var(--cream); }
+.pass-day ul { list-style: none; margin: 0; padding: 0; }
+.pass-day li { display: grid; grid-template-columns: 6.6rem 1fr; gap: 0.7rem; padding: 0.65rem 0.6rem; color: var(--cream); font-size: 1rem; line-height: 1.45; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
+.pass-day li > span { color: var(--cream-70); }
+.pass-day li.is-in { border-left-color: var(--marigold); background: rgba(240,180,42,0.07); }
+.pass-day li.is-out { color: var(--cream-70); }
+.pass-tag { display: inline-block; margin-top: 0.35rem; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; } /* dq-allow: label under 14px, D-060 */
+.pass-day li.is-in .pass-tag { background: var(--marigold); color: var(--void); display: table; }
+.pass-day li.is-out .pass-tag { border: 1px solid var(--cream-55); color: var(--cream-70); display: table; }
+/* phone sticky bar: slides on the system ease */
+.pass-sticky { display: none; }
+@media (max-width: 699px) {
+  .pass-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; justify-content: center; align-items: center; min-height: 60px; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: var(--marigold); color: var(--void); font-weight: 500; font-size: 1.15rem; text-decoration: none; transform: translateY(110%); visibility: hidden; transition: transform 350ms var(--ease-sys), visibility 0s 350ms; }
+  .pass-sticky.is-on { transform: none; visibility: visible; transition: transform 350ms var(--ease-sys); }
+  .site-footer { padding-bottom: 4.5rem; }
+}
+@media (max-width: 980px) { .pass-top { grid-template-columns: 1fr; } .pass-days { grid-template-columns: 1fr; } }
+@media (max-width: 699px) {
+  .pass-stepcards { grid-template-columns: 1fr; gap: 0.9rem; }
+  .pass-stepcard:first-child, .pass-stepcard:last-child { border-radius: 0; border-right: 1px solid var(--line); }
+  .pass-stepcard:last-child { border-right-color: var(--marigold); }
+  .pass-stepcard:first-child::after { content: "↓"; left: 2.6rem; top: auto; bottom: -1.45rem; transform: none; }
+  .pass-tiles li { min-height: 8.5rem; padding: 1.1rem 1rem; }
+  .pass-ladder li { min-width: 0; padding-right: 0.9rem; margin-right: 1.2rem; }
+  .pass-day li { grid-template-columns: 5.6rem 1fr; }
+}
+/* PASS:END */
