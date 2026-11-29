@@ -733,7 +733,7 @@ section > .container, section > .container-wide { position: relative; z-index: 1
 .pt:focus-visible { outline: none; } .pt:focus-visible .pt-photo { outline: 2px solid var(--marigold); outline-offset: 4px; }
 .pt-cap { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
 .pt-cap > b { font: 500 1.3rem/1.2 var(--font-display); text-wrap: balance; }
-.pt-cap > i { font: 400 0.95rem/1.35 var(--font-body); font-style: normal; color: var(--cream-70); text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.pt-cap > i { font: 400 0.95rem/1.35 var(--font-body); font-style: normal; color: var(--cream-70); text-wrap: balance; overflow-wrap: break-word; }
 .pt-cap > em { padding-top: 0.35rem; font: 700 0.75rem/1 var(--font-body); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--marigold); } /* dq-allow: label under 14px, D-060 */
 @media (hover: hover) { .pt:hover .pt-photo { border-color: var(--marigold); } .pt:hover .pt-photo img { transform: scale(1.05); } }
 .faculty-credits { text-align: center; margin: 2rem auto 0; max-width: 60rem; font-size: 0.8rem; color: var(--cream-55); }
