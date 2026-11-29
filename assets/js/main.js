@@ -270,7 +270,6 @@
       new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && v.paused && v.readyState >= 3) v.play().then(() => vh.classList.add('playing')).catch(() => {}); })).observe(vh);
       v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
       v.src = phone ? vh.dataset.vsrcMobile : vh.dataset.vsrc;
-      // canplaythrough, not canplay: start only when the browser expects to play without stalling; the poster shows until then (29 Nov 2026)
       // Autoplay blocked (Safari/iPhone in Low Power Mode, autoplay switched off): offer one small Play button (owner 29 Nov 2026)
       let btn = null;
       const showPlay = () => {
@@ -285,8 +284,9 @@
         vh.parentElement.appendChild(btn);
       };
       const start = () => v.play().then(() => vh.classList.add('playing')).catch(e => { if (e && e.name === 'NotAllowedError') showPlay(); });
-      v.addEventListener('canplaythrough', start, { once: true });
-      // Safari can be slow to report canplaythrough, and in Low Power Mode it may not load at all: try after 6 s, offer the button if still paused
+      // start as soon as the first frames are ready, like the edition clips (canplaythrough never arrives in Safari Low Power Mode; the 9 MB file buffers well ahead)
+      v.addEventListener('canplay', start, { once: true });
+      // if nothing has played after 6 s (Low Power Mode can stop loading altogether), try once more and offer the button if still paused
       setTimeout(() => { if (v.paused) start().then(() => { if (v.paused) showPlay(); }); }, 6000);
       // however playback starts (autoplay attribute, a retry), show the video as soon as it actually plays
       v.addEventListener('playing', () => { vh.classList.add('playing'); if (btn) { btn.remove(); btn = null; } });
