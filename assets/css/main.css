@@ -793,12 +793,16 @@ html:not(.js) .fd-close { display: none; }
 .hero-links { display: flex; gap: 1.4rem; flex-wrap: wrap; margin: 1.1rem 0 0; }
 .hero-links a { color: var(--cream); font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--cream-55); }
 .hero-links a:hover { text-decoration-color: var(--marigold); }
+/* page-wide language switch (header). Pill look comes from .pass-lang */
+.lang-switch { margin-right: 0.3rem; }
+.lang-switch button { min-width: 40px; padding: 0 0.7rem; }
+@media (max-width: 699px) { .lang-switch button { min-width: 38px; min-height: 40px; padding: 0 0.55rem; } .site-nav > div > .btn-gold { display: none; } }
 
 /* PASS:START — GIDF 2027 Full Festival Pass, built by GIDF/2027/Website/pass/build-pass.py */
 .pass-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .pass-lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem; gap: 0.2rem; }
 .pass-lang button { min-height: 44px; min-width: 44px; padding: 0 0.9rem; border: 0; border-radius: 999px; background: transparent; color: var(--cream-70); font: inherit; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; } /* dq-allow: label under 14px, D-060 */
-.pass-lang button[aria-pressed="true"] { background: var(--marigold); color: var(--void); }
+.pass-lang button[aria-pressed="true"], .pass-lang button[aria-checked="true"] { background: var(--marigold); color: var(--void); }
 .pass-lang button:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
 .pass-copy { display: none; }
 .pass-copy.is-on { display: block; }
@@ -889,7 +893,3 @@ html:not(.js) .pass-lang { display: none; }
 .pass-notinc { margin-top: 1.6rem; max-width: 46rem; }
 .pass-notinc .pi-not { margin-top: 0; margin-bottom: 0.6rem; }
 /* PASS:END */
-/* page-wide language switch (header). Pill look comes from .pass-lang */
-.lang-switch { margin-right: 0.3rem; }
-.lang-switch button { min-width: 40px; padding: 0 0.7rem; }
-@media (max-width: 699px) { .lang-switch button { min-width: 38px; min-height: 40px; padding: 0 0.55rem; } .site-nav > div > .btn-gold { display: none; } }
