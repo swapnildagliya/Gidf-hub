@@ -772,18 +772,16 @@ html:not(.js) .faculty-dialog { display: block; position: static; opacity: 1; tr
 html:not(.js) .fd-close { display: none; }
 /* FACULTY:END */
 
-/* Hero legibility (29 Nov 2026): dark panel behind the text on the left, dancers framed right in the video. Phone: text sits over the lower half, so darken bottom-up. */
-.hero-scrim--left{background:
-  linear-gradient(90deg,rgba(10,6,3,.9) 0%,rgba(10,6,3,.72) 30%,rgba(10,6,3,.25) 56%,rgba(10,6,3,0) 72%),
-  linear-gradient(180deg,rgba(10,6,3,.45) 0%,rgba(10,6,3,0) 28%,rgba(10,6,3,0) 62%,rgba(16,9,4,.9) 100%)}
-@media (max-width:699px){.hero-scrim--left{background:linear-gradient(180deg,rgba(10,6,3,.35) 0%,rgba(10,6,3,0) 22%,rgba(10,6,3,.55) 48%,rgba(10,6,3,.92) 72%,rgba(16,9,4,.97) 100%)}}
+/* Hero (owner 29 Nov 2026, option B): the video fills the screen and stays clearly visible; only title, date and one button,
+   small at the bottom over a bottom-only shade. Top shade keeps the menu readable over bright footage. */
+.hero-scrim--left{background:linear-gradient(180deg,rgba(10,6,3,.35) 0%,rgba(10,6,3,0) 14%,rgba(10,6,3,0) 52%,rgba(10,6,3,.82) 82%,rgb(14,11,8) 100%)}
+.hero h1{font-size:clamp(2.6rem,5vw,4.4rem);max-width:none}
+.hero-ed{font-size:clamp(1.3rem,2.2vw,1.9rem)!important;margin-top:.5rem!important}
+.hero-cta{margin-top:1.4rem}
 @media (max-width:699px){
-  /* Phone hero (29 Nov 2026): video fills the top ~70% so the dancers sit above the text; text block compact at the bottom. */
-  .hero-media{inset:0 0 26% 0}
-  .hero-scrim--left{background:linear-gradient(180deg,rgba(10,6,3,.35) 0%,rgba(10,6,3,0) 18%,rgba(10,6,3,0) 46%,rgba(14,11,8,.85) 66%,rgb(14,11,8) 74%)}
+  .hero-media{inset:0}
+  .hero-scrim--left{background:linear-gradient(180deg,rgba(10,6,3,.35) 0%,rgba(10,6,3,0) 14%,rgba(10,6,3,0) 55%,rgba(10,6,3,.85) 80%,rgb(14,11,8) 100%)}
   .hero-content{padding-bottom:2.2rem}
-  .hero h1{font-size:clamp(2.4rem,11vw,3.1rem)}
-  .hero .btn-ghost{padding-top:.55rem;padding-bottom:.55rem;font-size:.9rem}
 }
 /* variant 1: header Book pass + text Contact */
 .nav-text { color: var(--cream-70); text-decoration: none; font-size: 0.95rem; font-weight: 500; padding: 0.6rem 0.4rem; }
