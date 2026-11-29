@@ -721,25 +721,35 @@ section > .container, section > .container-wide { position: relative; z-index: 1
 .faq-a { padding: 0 2.6rem 1.5rem 0; }
 .faq-a p { font-size: 1rem; color: var(--cream-70); max-width: 64ch; }
 
-/* ── Faculty (GIDF 2027) — built by GIDF/2027/Website/faculty/build-faculty.py ── */
-.faculty-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: clamp(1rem, 2.4vw, 1.6rem); margin-top: 2.6rem; align-items: start; }
-.faculty-card { background: var(--void-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 0.7rem 0.7rem 1.3rem; }
-.faculty-photo { margin: 0; position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: calc(var(--r-lg) - 0.5rem); background: var(--void-3); }
-.faculty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.faculty-credit { position: absolute; right: 0.6rem; bottom: 0.5rem; font-size: 0.72rem; color: var(--cream-70); background: rgba(14,11,8,0.6); padding: 0.15rem 0.45rem; border-radius: 0.3rem; }
-.faculty-name { font-family: var(--font-display); font-size: 1.45rem; color: var(--cream); margin: 1.1rem 0.6rem 0; }
-.faculty-bio, .faculty-soon { margin: 0.7rem 0.6rem 0; }
-.faculty-bio summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--marigold); min-height: 44px; }
-.faculty-bio summary::-webkit-details-marker { display: none; }
-.faculty-bio summary::after { content: "+"; font-size: 1.1rem; line-height: 1; transition: transform 300ms var(--ease); }
-.faculty-bio[open] summary::after { transform: rotate(45deg); }
-.faculty-bio summary:focus-visible { outline: 2px solid var(--marigold); outline-offset: 3px; border-radius: 0.3rem; }
-.faculty-soon { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-38); min-height: 44px; display: flex; align-items: center; }
-.faculty-short { margin: 0.6rem 0.6rem 0; color: var(--cream-70); font-size: 1rem; line-height: 1.6; }
-.faculty-card strong { color: var(--cream); font-weight: 600; }
-.faculty-card em { font-style: italic; color: var(--cream); }
+/* ── Faculty (GIDF 2027) — markup built by GIDF/2027/Website/faculty/build-faculty.py; portrait tiles + <dialog> bios ── */
+.pgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 2.2rem; }
+.pt { position: relative; border: 0; padding: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 4.4; background: var(--void-2); cursor: pointer; text-align: left; font: inherit; color: var(--cream); transition: transform 300ms var(--ease); }
+.pt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pt:hover { transform: translateY(-3px); }
+.pt:focus-visible { outline: 2px solid var(--marigold); outline-offset: 3px; }
+.pt-txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 16px 16px; background: linear-gradient(transparent, rgba(0,0,0,0.85) 55%); display: flex; flex-direction: column; gap: 4px; }
+.pt-txt b { font: 500 1.3rem/1.15 var(--font-display); }
+.pt-txt i { font: 400 0.9rem/1.35 var(--font-body); font-style: normal; color: var(--cream-70); }
+.pt-txt em { font: 700 0.75rem/1 var(--font-body); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--marigold); margin-top: 8px; }
+@media (max-width: 1100px) { .pgrid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) { .pgrid { grid-template-columns: 1fr 1fr; gap: 10px; } .pt:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 11; } .pt-txt { padding: 48px 12px 12px; } .pt-txt b { font-size: 1.1rem; } .pt-txt i { font-size: 0.85rem; } }
+.faculty-dialog { margin: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--void-2); color: var(--cream); padding: 0; width: min(56rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; }
+.faculty-dialog::backdrop { background: rgba(8,5,3,0.82); }
+.fd-close { position: sticky; top: 0.6rem; display: block; margin: 0.6rem 0.6rem -44px auto; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(14,11,8,0.85); color: var(--cream); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.fd-close:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
+.fd-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.6rem; padding: 1rem; }
+.fd-photo { margin: 0; border-radius: calc(var(--r-lg) - 0.5rem); overflow: hidden; background: var(--void-3); align-self: start; aspect-ratio: 3 / 4; }
+.fd-photo img { width: 100%; height: 100%; object-fit: cover; }
+.fd-text { padding: 0.8rem 1rem 1rem 0; }
+@media (max-width: 700px) { .fd-body { grid-template-columns: 1fr; gap: 1rem; } .fd-photo { aspect-ratio: 4 / 3; } .fd-text { padding: 0 0.4rem 1rem; } }
+html.dialog-open { overflow: hidden; }
+.faculty-credit { margin-top: 1.2rem; font-size: 0.8rem; color: var(--cream-38); }
+.faculty-soon { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-38); }
+.faculty-name { font-family: var(--font-display); font-size: 1.9rem; color: var(--cream); margin: 0 0 0.6rem; }
+.faculty-short { color: var(--cream-70); font-size: 1.02rem; line-height: 1.6; margin: 0 0 0.4rem; }
+.faculty-dialog strong { color: var(--cream); font-weight: 600; }
+.faculty-dialog em { font-style: italic; color: var(--cream); }
 .faculty-block { border-top: 1px solid var(--line); padding-top: 0.8rem; margin-top: 0.8rem; }
-.faculty-block:first-of-type { margin-top: 0.2rem; }
 .faculty-block h4 { font-family: var(--font-body); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--marigold); margin: 0 0 0.35rem; }
 .faculty-block p { color: var(--cream-70); font-size: 0.98rem; line-height: 1.6; margin: 0; }
 
@@ -771,3 +781,8 @@ html:not(.js) .pass-lang { display: none; }
 .pass-day li span { color: var(--cream-70); font-variant-numeric: tabular-nums; }
 @media (max-width: 330px) { .pass-day li { grid-template-columns: 1fr; gap: 0.1rem; } }
 /* PASS:END */
+.pass-steps { list-style: none; counter-reset: ps; margin: 1.4rem 0 0.8rem; padding: 0; display: grid; gap: 1rem; }
+.pass-steps li { counter-increment: ps; display: grid; grid-template-columns: 2.2rem 1fr; column-gap: 0.8rem; align-items: start; color: var(--cream-70); line-height: 1.5; }
+.pass-steps li::before { content: counter(ps); grid-row: 1; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--marigold); color: var(--marigold); display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; }
+.pass-steps li > span { align-self: center; }
+.pass-steps .btn { grid-column: 2; margin-top: 0.8rem; justify-self: start; }

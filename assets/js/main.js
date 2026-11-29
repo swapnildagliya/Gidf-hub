@@ -437,3 +437,15 @@
   }), { rootMargin: '120px 0px', threshold: 0.15 });
   holders.forEach(h => io.observe(h));
 })();
+
+/* ---------- teacher bios: portrait tile opens a native <dialog> (focus trap + Esc by the browser; scroll lock + backdrop click here) ---------- */
+(() => {
+  const root = document.documentElement;
+  document.querySelectorAll('.pt[data-teacher]').forEach(btn => {
+    const dlg = document.getElementById('bio-' + btn.dataset.teacher);
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    btn.addEventListener('click', () => { dlg.showModal(); root.classList.add('dialog-open'); dlg.scrollTop = 0; });
+    dlg.addEventListener('close', () => { root.classList.remove('dialog-open'); btn.focus(); });
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+  });
+})();
