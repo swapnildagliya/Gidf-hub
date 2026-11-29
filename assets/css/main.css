@@ -193,7 +193,7 @@ p { max-width: 68ch; }
   padding: 0.9rem clamp(1rem, 3vw, 2.4rem);
   transition: background 400ms var(--ease), backdrop-filter 400ms var(--ease);
 }
-.site-nav.nav-scrolled { background: rgba(14,11,8,0.82); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.site-nav.nav-scrolled { background: rgba(14,11,8,0.95); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: baseline; gap: 0.55rem; text-decoration: none; white-space: nowrap; min-width: 0; }
 .brand img { display: block; height: 48px; width: auto; }
 @media (max-width: 560px) { .brand img { height: 40px; } }
@@ -580,7 +580,7 @@ details.fold > .fold-body { padding: 0 0.2rem 1.8rem; }
 /* ---------- in-page subnav ---------- */
 .subnav {
   position: sticky; top: 4.4rem; z-index: 30; display: flex; gap: 0.5rem; overflow-x: auto;
-  padding: 0.7rem 0; background: linear-gradient(rgba(14,11,8,0.92), rgba(14,11,8,0.86)); backdrop-filter: blur(12px);
+  padding: 0.7rem 0; background: rgba(14,11,8,0.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   scrollbar-width: none; border-bottom: 1px solid var(--line);
 }
 .subnav::-webkit-scrollbar { display: none; }
