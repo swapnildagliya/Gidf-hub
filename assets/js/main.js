@@ -271,9 +271,12 @@
       v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
       v.src = phone ? vh.dataset.vsrcMobile : vh.dataset.vsrc;
       // canplaythrough, not canplay: start only when the browser expects to play without stalling; the poster shows until then (29 Nov 2026)
-      v.addEventListener('canplaythrough', () => {
-        v.play().then(() => vh.classList.add('playing')).catch(() => {});
-      }, { once: true });
+      const start = () => v.play().then(() => vh.classList.add('playing')).catch(() => {});
+      v.addEventListener('canplaythrough', start, { once: true });
+      // Safari can be slow to report canplaythrough: try anyway after 6 s once there is something to show
+      setTimeout(() => { if (v.paused && v.readyState >= 2) start(); }, 6000);
+      // however playback starts (autoplay attribute, a retry), show the video as soon as it actually plays
+      v.addEventListener('playing', () => vh.classList.add('playing'));
       vh.appendChild(v);
     };
     // Start the video only after the page's images have loaded, so the 15 MB loop never slows the photos down (29 Nov 2026).
