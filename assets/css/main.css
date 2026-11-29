@@ -878,3 +878,7 @@ html:not(.js) .pass-lang { display: none; }
 .js .pass-copy .rv { transition: opacity 800ms var(--ease-sys), transform 900ms var(--ease-sys); transition-delay: var(--rv-d, 0ms); }
 .js .pass-tiles li.rv { transition-delay: calc(var(--rv-d, 0ms) + 180ms); }
 /* PASS:END */
+/* variant 1: header Book pass + text Contact */
+.nav-text { color: var(--cream-70); text-decoration: none; font-size: 0.95rem; font-weight: 500; padding: 0.6rem 0.4rem; }
+.nav-text:hover { color: var(--cream); }
+@media (max-width: 699px) { .nav-text { display: none; } }
