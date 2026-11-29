@@ -271,12 +271,25 @@
       v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
       v.src = phone ? vh.dataset.vsrcMobile : vh.dataset.vsrc;
       // canplaythrough, not canplay: start only when the browser expects to play without stalling; the poster shows until then (29 Nov 2026)
-      const start = () => v.play().then(() => vh.classList.add('playing')).catch(() => {});
+      // Autoplay blocked (Safari/iPhone in Low Power Mode, autoplay switched off): offer one small Play button (owner 29 Nov 2026)
+      let btn = null;
+      const showPlay = () => {
+        if (btn || !v.paused) return;
+        const lang = (document.documentElement.lang || 'en').slice(0, 2);
+        const label = { nl: 'Video afspelen', fr: 'Lire la vidéo' }[lang] || 'Play video';
+        btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'hero-play';
+        btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8z" fill="currentColor"/></svg><span></span>';
+        btn.querySelector('span').textContent = label;
+        btn.addEventListener('click', () => { v.play().then(() => { vh.classList.add('playing'); btn.remove(); }).catch(() => {}); });
+        vh.parentElement.appendChild(btn);
+      };
+      const start = () => v.play().then(() => vh.classList.add('playing')).catch(e => { if (e && e.name === 'NotAllowedError') showPlay(); });
       v.addEventListener('canplaythrough', start, { once: true });
-      // Safari can be slow to report canplaythrough: try anyway after 6 s once there is something to show
-      setTimeout(() => { if (v.paused && v.readyState >= 2) start(); }, 6000);
+      // Safari can be slow to report canplaythrough, and in Low Power Mode it may not load at all: try after 6 s, offer the button if still paused
+      setTimeout(() => { if (v.paused) start().then(() => { if (v.paused) showPlay(); }); }, 6000);
       // however playback starts (autoplay attribute, a retry), show the video as soon as it actually plays
-      v.addEventListener('playing', () => vh.classList.add('playing'));
+      v.addEventListener('playing', () => { vh.classList.add('playing'); if (btn) { btn.remove(); btn = null; } });
       vh.appendChild(v);
     };
     // Start the video only after the page's images have loaded, so the 15 MB loop never slows the photos down (29 Nov 2026).

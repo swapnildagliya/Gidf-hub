@@ -893,3 +893,9 @@ html:not(.js) .pass-lang { display: none; }
 .pass-notinc { margin-top: 1.6rem; max-width: 46rem; }
 .pass-notinc .pi-not { margin-top: 0; margin-bottom: 0.6rem; }
 /* PASS:END */
+/* Play button, shown only when the browser blocks autoplay (29 Nov 2026) */
+.hero-play { position: absolute; z-index: 3; right: clamp(1rem, 4vw, 3rem); bottom: clamp(2rem, 6vw, 4rem); display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; padding: 0 1.15rem; border: 1px solid var(--cream-55); border-radius: 999px; background: rgba(14,11,8,0.62); color: var(--cream); font: 500 0.95rem/1 var(--font-body); cursor: pointer; transition: background-color 200ms var(--ease-sys), border-color 200ms var(--ease-sys); }
+.hero-play svg { width: 0.9rem; height: 0.9rem; }
+.hero-play:hover { background: rgba(14,11,8,0.85); border-color: var(--marigold); }
+.hero-play:focus-visible { outline: 2px solid var(--marigold); outline-offset: 3px; }
+@media (max-width: 699px) { .hero-play { top: 5.6rem; bottom: auto; right: 1rem; } }
