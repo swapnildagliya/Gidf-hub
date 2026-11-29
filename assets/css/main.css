@@ -588,6 +588,8 @@ details.fold > .fold-body { padding: 0 0.2rem 1.8rem; }
    or every in-page jump lands with its own heading hidden behind them. */
 :target, section[id], [id^="ed-"] { scroll-margin-top: 9rem; }
 @media (max-width: 760px) { :target, section[id] { scroll-margin-top: 8rem; } }
+/* Phones (owner 29 Nov 2026): the chips scroll away with the page instead of staying pinned, so only the header stays on screen */
+@media (max-width: 699px) { .subnav { position: static; } :target, section[id], [id^="ed-"] { scroll-margin-top: 5rem; } }
 .subnav a { min-height: 2.75rem; display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; font-size: 0.8rem; font-weight: 500; color: var(--cream-55); border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 1rem; transition: background-color 300ms var(--ease), border-color 300ms var(--ease), color 300ms var(--ease); }
 .subnav a:hover, .subnav a.active { color: var(--void); background: var(--marigold); border-color: var(--marigold); }
 
