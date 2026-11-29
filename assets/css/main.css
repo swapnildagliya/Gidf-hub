@@ -903,3 +903,5 @@ html:not(.js) .pass-lang { display: none; }
 @media (max-width: 699px) { .hero-play { top: 5.6rem; bottom: auto; right: 1rem; } }
 /* Phones: the scrolled header is fully solid so nothing shows through it (29 Nov 2026) */
 @media (max-width: 699px) { .site-nav.nav-scrolled { background: rgb(14,11,8); } }
+/* Section chips only where the header menu is behind the burger (owner 29 Nov 2026: phones only; on desktop they repeated the header links) */
+@media (min-width: 901px) { .subnav { display: none; } :target, section[id], [id^="ed-"] { scroll-margin-top: 6rem; } }
