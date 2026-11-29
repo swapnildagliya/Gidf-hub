@@ -757,35 +757,6 @@ html.dialog-open { overflow: hidden; }
 .pass-steps li::before { content: counter(ps); grid-row: 1; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--marigold); color: var(--marigold); display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; }
 .pass-steps li > span { align-self: center; }
 .pass-steps .btn { grid-column: 2; margin-top: 0.8rem; justify-self: start; }
-
-/* PASS:START — GIDF 2027 Full Festival Pass, built by GIDF/2027/Website/pass/build-pass.py */
-.pass-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.pass-lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem; gap: 0.2rem; }
-.pass-lang button { min-height: 44px; min-width: 44px; padding: 0 0.9rem; border: 0; border-radius: 999px; background: transparent; color: var(--cream-70); font: inherit; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; }
-.pass-lang button[aria-pressed="true"] { background: var(--marigold); color: #1a1207; }
-.pass-lang button:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
-.pass-copy { display: none; }
-.pass-copy.is-on { display: block; }
-html:not(.js) .pass-copy[data-lang="en"] { display: block; }
-html:not(.js) .pass-lang { display: none; }
-.pass-copy h2 { margin-top: 0.6rem; }
-.pass-copy .lede { margin-top: 1rem; }
-.pass-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: clamp(0.9rem, 2vw, 1.5rem); margin-top: 2.4rem; align-items: start; }
-.pass-card { padding: 1.8rem 1.6rem; }
-.pass-card h3 { font-size: 1.3rem; color: var(--cream); }
-.pass-prices { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.7rem; }
-.pass-prices li { color: var(--cream-70); font-size: 1rem; line-height: 1.5; }
-.pass-prices b { display: inline-block; min-width: 4.2rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; color: var(--marigold); }
-.pass-small { color: var(--cream-70); font-size: 0.95rem; line-height: 1.6; margin-top: 1rem; }
-.pass-opens { margin-top: 1.2rem; color: var(--marigold); font-weight: 600; }
-.pass-card .btn { margin-top: 1.2rem; }
-.pass-day { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 0.9rem; }
-.pass-day h4 { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--marigold); margin: 0 0 0.5rem; }
-.pass-day ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
-.pass-day li { display: grid; grid-template-columns: 6.6rem 1fr; gap: 0.7rem; color: var(--cream); font-size: 0.96rem; line-height: 1.45; }
-.pass-day li span { color: var(--cream-70); font-variant-numeric: tabular-nums; }
-@media (max-width: 330px) { .pass-day li { grid-template-columns: 1fr; gap: 0.1rem; } }
-/* PASS:END */
 .pass-steps { list-style: none; counter-reset: ps; margin: 1.4rem 0 0.8rem; padding: 0; display: grid; gap: 1rem; }
 .pass-steps li { counter-increment: ps; display: grid; grid-template-columns: 2.2rem 1fr; column-gap: 0.8rem; align-items: start; color: var(--cream-70); line-height: 1.5; }
 .pass-steps li::before { content: counter(ps); grid-row: 1; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--marigold); color: var(--marigold); display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; }
@@ -805,3 +776,100 @@ html:not(.js) .pass-lang { display: none; }
 .pass-open-now[hidden], .pass-opens[hidden] { display: none; }
 .pass-card .btn.pass-book { display: flex; width: 100%; justify-content: center; margin-top: 1.2rem; min-height: 64px; font-size: 1.1rem; }
 .pass-small a { color: var(--marigold); text-decoration: underline; text-underline-offset: 3px; }
+
+/* PASS:START — GIDF 2027 Full Festival Pass, built by GIDF/2027/Website/pass/build-pass.py */
+.pass-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.pass-lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem; gap: 0.2rem; }
+.pass-lang button { min-height: 44px; min-width: 44px; padding: 0 0.9rem; border: 0; border-radius: 999px; background: transparent; color: var(--cream-70); font: inherit; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; }
+.pass-lang button[aria-pressed="true"] { background: var(--marigold); color: #1a1207; }
+.pass-lang button:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
+.pass-copy { display: none; }
+.pass-copy.is-on { display: block; }
+html:not(.js) .pass-copy[data-lang="en"] { display: block; }
+html:not(.js) .pass-lang { display: none; }
+.pass-copy h2 { margin-top: 0.6rem; }
+.pass-copy .lede { margin-top: 1rem; }
+/* hierarchy: price (focal) > included tiles > booking steps > timetable */
+.pass-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1rem, 2.4vw, 1.8rem); margin-top: 2.2rem; align-items: stretch; }
+.pass-price .bezel-core { padding: clamp(1.6rem, 3vw, 2.4rem); height: 100%; display: flex; flex-direction: column; }
+.pf-eyebrow, .pi-eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-70); margin: 0; }
+.pf-feature { margin-top: 1rem; }
+.pf-step { display: none; }
+.pf-step.is-now { display: block; }
+.pf-big { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(4.6rem, 11vw, 7.4rem); line-height: 0.95; letter-spacing: -0.03em; color: var(--marigold); }
+.pf-label { margin: 0.8rem 0 0; font-size: 1.05rem; line-height: 1.5; color: var(--cream); max-width: 30rem; }
+.pass-ladder { list-style: none; margin: auto 0 0; padding: 1.6rem 0 0; display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 0.4rem 0; }
+.pass-ladder li { position: relative; padding: 0.7rem 1.4rem 0.7rem 0; display: grid; gap: 0.15rem; color: var(--cream-70); border-top: 2px solid var(--line); margin-right: 1.4rem; min-width: 5.2rem; }
+.pass-ladder li b { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; color: var(--cream-70); }
+.pass-ladder li span { font-size: 0.95rem; }
+.pass-ladder li::after { content: "→"; position: absolute; right: -1.3rem; top: 0.95rem; color: rgba(250,246,238,0.5); }
+.pass-ladder li:last-child::after { content: none; }
+.pass-ladder li.is-past { border-top-color: rgba(250,246,238,0.25); }
+.pass-ladder li.is-past b, .pass-ladder li.is-past span { text-decoration: line-through; color: rgba(250,246,238,0.6); }
+.pass-ladder li[hidden] { display: none; }
+.pass-exact { margin-top: 1rem; font-size: 0.95rem; }
+.pass-inc { display: flex; flex-direction: column; gap: 0.9rem; }
+.pass-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.pass-tiles li { background: var(--cream); color: #14100b; border-radius: var(--r-lg); padding: 1.3rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; min-height: 9.5rem; }
+.pass-tiles b { font-family: var(--font-display); font-weight: 500; font-size: 1.45rem; line-height: 1.15; color: #14100b; }
+.pass-tiles span { font-size: 1rem; font-weight: 600; color: #5a4a2a; margin-top: auto; }
+.pt-ico { width: 2.1rem; height: 2.1rem; color: #b57a00; flex: none; }
+.pi-not { margin-top: 0.8rem; }
+.pass-no { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.pass-no li { color: rgba(250,246,238,0.7); font-size: 1rem; line-height: 1.5; padding-left: 1.1rem; position: relative; }
+.pass-no li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.45rem; height: 2px; background: rgba(250,246,238,0.5); }
+/* booking */
+.pass-book-area { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
+.pass-status { display: flex; align-items: center; gap: 0.65rem; margin: 0 0 1rem; font-weight: 600; color: var(--cream-70); font-size: 1.05rem; }
+.pass-status .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #8d8981; flex: none; }
+.pass-status.is-open { color: var(--marigold); }
+.pass-status.is-open .dot { background: var(--marigold); box-shadow: 0 0 0 4px rgba(240,180,42,0.2); }
+.pass-status[hidden], .pass-opens[hidden], .pass-open-now[hidden] { display: none; }
+.pass-stepcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; position: relative; }
+.pass-stepcard { display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; align-items: start; padding: clamp(1.3rem, 2.4vw, 1.9rem); border: 1px solid var(--line); background: var(--void-2); }
+.pass-stepcard:first-child { border-radius: var(--r-lg) 0 0 var(--r-lg); border-right: 0; }
+.pass-stepcard:last-child { border-radius: 0 var(--r-lg) var(--r-lg) 0; border-color: rgba(240,180,42,0.55); background: linear-gradient(180deg, rgba(240,180,42,0.1), var(--void-2) 70%); }
+.pass-stepcard:first-child::after { content: "→"; position: absolute; left: 50%; top: 2rem; transform: translateX(-50%); width: 2rem; height: 2rem; border-radius: 50%; background: var(--void); border: 1px solid var(--line); display: grid; place-items: center; color: var(--marigold); z-index: 1; }
+.sc-n { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1.5px solid var(--marigold); color: var(--marigold); display: grid; place-items: center; font-weight: 700; font-size: 1.1rem; }
+.pass-stepcard:last-child .sc-n { background: var(--marigold); color: #14100b; }
+.pass-stepcard h3 { font-size: 1.35rem; color: var(--cream); margin: 0.2rem 0 0.4rem; }
+.pass-stepcard p { margin: 0 0 0.9rem; color: var(--cream-70); font-size: 1.02rem; line-height: 1.5; }
+.pass-stepcard .btn { margin-top: 0.6rem; }
+.pass-stepcard .pass-small { margin: 0.8rem 0 0; font-size: 0.95rem; }
+.btn.pass-book { display: flex; width: 100%; justify-content: center; min-height: 68px; font-size: 1.2rem; margin-top: 0.8rem; }
+.btn.pass-id { min-height: 48px; }
+.pass-small { color: var(--cream-70); font-size: 0.95rem; line-height: 1.6; margin-top: 1rem; }
+.pass-small a { color: var(--marigold); text-decoration: underline; text-underline-offset: 3px; }
+/* timetable */
+.pass-week { margin-top: clamp(2rem, 4vw, 3.2rem); }
+.pass-week h3 { font-size: 1.6rem; color: var(--cream); margin: 0; }
+.pass-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.9rem, 2vw, 1.4rem); margin-top: 1.4rem; align-items: start; }
+.pass-day { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.3rem 1.2rem 1rem; background: var(--void-2); }
+.pass-day h4 { margin: 0 0 0.8rem; padding-bottom: 0.7rem; border-bottom: 2px solid var(--marigold); font-family: var(--font-display); font-weight: 500; font-size: 1.35rem; letter-spacing: 0; text-transform: none; color: var(--cream); }
+.pass-day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+.pass-day li { display: grid; grid-template-columns: 6.6rem 1fr; gap: 0.7rem; padding: 0.5rem 0.6rem; color: var(--cream); font-size: 1rem; line-height: 1.45; border-left: 3px solid transparent; }
+.pass-day li > span { color: var(--cream-70); }
+.pass-day li.is-in { border-left-color: var(--marigold); background: rgba(240,180,42,0.08); border-radius: 0 0.5rem 0.5rem 0; }
+.pass-day li.is-out { color: rgba(250,246,238,0.7); }
+.pass-tag { display: inline-block; margin-top: 0.35rem; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.pass-day li.is-in .pass-tag { background: var(--marigold); color: #14100b; display: table; }
+.pass-day li.is-out .pass-tag { border: 1px solid rgba(250,246,238,0.45); color: rgba(250,246,238,0.75); display: table; }
+/* phone sticky bar */
+.pass-sticky { display: none; }
+@media (max-width: 699px) {
+  .pass-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; justify-content: center; align-items: center; min-height: 60px; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: var(--marigold); color: #14100b; font-weight: 700; font-size: 1.1rem; text-decoration: none; transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease), visibility 0s 300ms; box-shadow: 0 -8px 24px rgba(0,0,0,0.45); }
+  .pass-sticky.is-on { transform: none; visibility: visible; transition: transform 300ms var(--ease); }
+  .site-footer { padding-bottom: 4.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pass-sticky, .pass-sticky.is-on { transition: none; } }
+@media (max-width: 980px) { .pass-top { grid-template-columns: 1fr; } .pass-days { grid-template-columns: 1fr; } }
+@media (max-width: 699px) {
+  .pass-stepcards { grid-template-columns: 1fr; gap: 0.9rem; }
+  .pass-stepcard:first-child, .pass-stepcard:last-child { border-radius: var(--r-lg); border-right: 1px solid var(--line); }
+  .pass-stepcard:last-child { border-right-color: rgba(240,180,42,0.55); }
+  .pass-stepcard:first-child::after { content: "↓"; left: 2.6rem; top: auto; bottom: -1.45rem; transform: none; }
+  .pass-tiles li { min-height: 8.5rem; padding: 1.1rem 1rem; } .pass-tiles b { font-size: 1.25rem; }
+  .pass-ladder li { min-width: 0; padding-right: 0.9rem; margin-right: 1.2rem; }
+  .pass-day li { grid-template-columns: 5.6rem 1fr; }
+}
+/* PASS:END */
