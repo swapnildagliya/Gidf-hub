@@ -788,6 +788,10 @@ html:not(.js) .fd-close { display: none; }
 .nav-text { color: var(--cream-70); text-decoration: none; font-size: 0.95rem; font-weight: 500; padding: 0.6rem 0.4rem; }
 .nav-text:hover { color: var(--cream); }
 @media (max-width: 699px) { .nav-text { display: none; } }
+/* variant 3: hero single primary button, secondary actions as text links */
+.hero-links { display: flex; gap: 1.4rem; flex-wrap: wrap; margin: 1.1rem 0 0; }
+.hero-links a { color: var(--cream); font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--cream-55); }
+.hero-links a:hover { text-decoration-color: var(--marigold); }
 
 /* PASS:START — GIDF 2027 Full Festival Pass, built by GIDF/2027/Website/pass/build-pass.py */
 .pass-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -884,7 +888,3 @@ html:not(.js) .pass-lang { display: none; }
 .pass-notinc { margin-top: 1.6rem; max-width: 46rem; }
 .pass-notinc .pi-not { margin-top: 0; margin-bottom: 0.6rem; }
 /* PASS:END */
-/* variant 3: hero single primary button, secondary actions as text links */
-.hero-links { display: flex; gap: 1.4rem; flex-wrap: wrap; margin: 1.1rem 0 0; }
-.hero-links a { color: var(--cream); font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--cream-55); }
-.hero-links a:hover { text-decoration-color: var(--marigold); }
