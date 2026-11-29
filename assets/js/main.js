@@ -268,12 +268,15 @@
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
       v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
       v.src = phone ? vh.dataset.vsrcMobile : vh.dataset.vsrc;
-      v.addEventListener('canplay', () => {
+      // canplaythrough, not canplay: start only when the browser expects to play without stalling; the poster shows until then (29 Nov 2026)
+      v.addEventListener('canplaythrough', () => {
         v.play().then(() => vh.classList.add('playing')).catch(() => {});
       }, { once: true });
       vh.appendChild(v);
     };
-    'requestIdleCallback' in window ? requestIdleCallback(make, {timeout: 2000}) : setTimeout(make, 900);
+    // Start the video only after the page's images have loaded, so the 15 MB loop never slows the photos down (29 Nov 2026).
+    const go = () => ('requestIdleCallback' in window ? requestIdleCallback(make, {timeout: 1500}) : setTimeout(make, 300));
+    document.readyState === 'complete' ? go() : window.addEventListener('load', go, { once: true });
   }
 
   /* ---------- stat counters ---------- */
