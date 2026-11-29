@@ -63,10 +63,13 @@
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   $$('.rv, .rv-scale, .rv-img').forEach(el => io.observe(el));
+  /* hero: title, date and button enter on load as one short sequence. On phones the button sits in the bottom 8%
+     the observer ignores, so waiting for it left the only hero button invisible until the page was scrolled. */
+  requestAnimationFrame(() => $$('.hero .rv').forEach(el => { el.classList.add('in'); io.unobserve(el); }));
 
-  /* auto-stagger siblings marked with data-stagger on the parent */
-  $$('[data-stagger]').forEach(parent => {
-    $$(':scope > *', parent).forEach((el, i) => el.style.setProperty('--rv-d', (i * 90) + 'ms'));
+  /* auto-stagger siblings marked with data-stagger on the parent (teacher row, cards, the three timetable days) */
+  $$('[data-stagger], .pass-days').forEach(parent => {
+    $$(':scope > *', parent).forEach((el, i) => el.style.setProperty('--rv-d', (i * 70) + 'ms'));
   });
 
   /* ---------- marquee: duplicate track for seamless loop ---------- */
@@ -76,7 +79,8 @@
 
   /* ---------- hero parallax (transform-only, rAF-throttled) ---------- */
   const heroMedia = $('.hero-media');
-  if (heroMedia && !reduced) {
+  /* desktop only: on phones the scroll-linked transform fights momentum scrolling */
+  if (heroMedia && !reduced && matchMedia('(hover: hover) and (min-width: 900px)').matches) {
     let ticking = false;
     addEventListener('scroll', () => {
       if (ticking) return;
