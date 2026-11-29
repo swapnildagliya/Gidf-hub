@@ -285,6 +285,7 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; transition-delay
 .hero h1 { max-width: 12ch; }
 .kinetic .kw { display: inline-block; overflow: clip; vertical-align: bottom; }
 .kinetic .kw > span { display: inline-block; translate: 0 110%; animation: kw-up 1100ms var(--ease-expo) forwards; animation-delay: calc(var(--kw) * 140ms + 150ms); }
+.js .hero-content .rv { transition-duration: 420ms, 460ms; transition-timing-function: var(--ease-sys); }
 @keyframes kw-up { to { translate: 0 0; } }
 .scroll-cue {
   position: absolute; bottom: 1.4rem; right: clamp(1rem, 3vw, 2.4rem); z-index: 3;
@@ -723,17 +724,19 @@ section > .container, section > .container-wide { position: relative; z-index: 1
 
 /* FACULTY:START — built by GIDF/2027/Website/faculty/build-faculty.py from faculty/faculty.css; portrait tiles + <dialog> bios */
 :root { --ease-sys: cubic-bezier(0.22, 0.61, 0.36, 1); --ease-ui: cubic-bezier(0.32, 0.72, 0, 1); }
-.pgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 2.2rem; }
-.pt { position: relative; border: 0; padding: 0; border-radius: 0; overflow: hidden; aspect-ratio: 3 / 4.4; background: var(--void-2); cursor: pointer; text-align: left; font: inherit; color: var(--cream); }
+.pgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 2.2rem; }
+.pt { position: relative; border: 0; padding: 0; border-radius: 0; overflow: hidden; grid-column: span 2; aspect-ratio: 3 / 4; background: var(--void-2); cursor: pointer; text-align: left; font: inherit; color: var(--cream); }
 .pt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-sys); }
 .pt:focus-visible { outline: 2px solid var(--marigold); outline-offset: 3px; }
 .pt-txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 16px 16px; background: linear-gradient(transparent, rgba(0,0,0,0.85) 55%); display: flex; flex-direction: column; gap: 4px; transition: transform 450ms var(--ease-sys); }
-.pt-txt b { font: 500 1.3rem/1.15 var(--font-display); }
-.pt-txt i { font: 400 0.9rem/1.35 var(--font-body); font-style: normal; color: var(--cream-70); }
+.pt-txt b { font: 500 1.55rem/1.15 var(--font-display); }
+.pt-txt i { font: 400 1rem/1.35 var(--font-body); font-style: normal; color: var(--cream-70); }
 .pt-txt em { font: 700 0.75rem/1 var(--font-body); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--marigold); margin-top: 8px; } /* dq-allow: label under 14px, D-060 */
 @media (hover: hover) { .pt:hover img, .pt:focus-visible img { transform: scale(1.03); } .pt:hover .pt-txt, .pt:focus-visible .pt-txt { transform: translateY(-4px); } }
-@media (max-width: 1100px) { .pgrid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 700px) { .pgrid { grid-template-columns: 1fr 1fr; gap: 10px; } .pt:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 11; } .pt-txt { padding: 48px 12px 12px; } .pt-txt b { font-size: 1.1rem; } .pt-txt i { font-size: 0.85rem; } }
+.pt:nth-child(4) { grid-column: 2 / span 2; } .pt:nth-child(5) { grid-column: 4 / span 2; }
+@media (max-width: 700px) { .pgrid { grid-template-columns: 1fr 1fr; gap: 10px; } .pt, .pt:nth-child(4), .pt:nth-child(5) { grid-column: auto; aspect-ratio: 3 / 4.4; } .pt:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 11; } .pt-txt { padding: 48px 12px 12px; } .pt-txt b { font-size: 1.1rem; } .pt-txt i { font-size: 0.85rem; } }
+.faculty-more { margin: 1.6rem 0 0; font-size: 1.1rem; color: var(--cream-70); }
+.faculty-more a { color: var(--marigold); text-decoration: underline; text-underline-offset: 4px; }
 /* dialog: fade + slight lift (220 ms), backdrop fades; close reverses (display/overlay transition keeps it painted while leaving) */
 .faculty-dialog { margin: auto; border: 1px solid var(--line); border-radius: 0; background: var(--void-2); color: var(--cream); padding: 0; width: min(56rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain;
   opacity: 0; transform: translateY(12px) scale(0.985);
@@ -833,17 +836,6 @@ html:not(.js) .pass-lang { display: none; }
 .pass-status.is-open { color: var(--marigold); }
 .pass-status.is-open .dot { background: var(--marigold); }
 .pass-status[hidden], .pass-opens[hidden], .pass-open-now[hidden] { display: none; }
-.pass-stepcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; position: relative; }
-.pass-stepcard { display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; align-items: start; padding: clamp(1.3rem, 2.4vw, 1.9rem); border: 1px solid var(--line); background: var(--void-2); }
-.pass-stepcard:first-child { border-radius: 0; border-right: 0; }
-.pass-stepcard:last-child { border-radius: 0; border-color: var(--marigold); }
-.pass-stepcard:first-child::after { content: "→"; position: absolute; left: 50%; top: 2rem; transform: translateX(-50%); width: 2rem; height: 2rem; border-radius: 50%; background: var(--void); border: 1px solid var(--line); display: grid; place-items: center; color: var(--marigold); z-index: 1; }
-.sc-n { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1.5px solid var(--marigold); color: var(--marigold); display: grid; place-items: center; font-weight: 500; font-size: 1.1rem; }
-.pass-stepcard:last-child .sc-n { background: var(--marigold); color: var(--void); }
-.pass-stepcard h3 { font-size: 1.35rem; color: var(--cream); margin: 0.2rem 0 0.4rem; }
-.pass-stepcard p { margin: 0 0 0.9rem; color: var(--cream-70); font-size: 1.02rem; line-height: 1.5; }
-.pass-stepcard .btn { margin-top: 0.6rem; }
-.pass-stepcard .pass-small { margin: 0.8rem 0 0; font-size: 0.95rem; }
 .btn.pass-book { display: flex; width: 100%; justify-content: center; min-height: 68px; font-size: 1.2rem; margin-top: 0.8rem; }
 .btn.pass-book:active { transform: scale(0.98); transition-duration: 120ms; }
 .btn.pass-book .btn-orb { transition: transform 300ms var(--ease-ui); }
@@ -851,6 +843,12 @@ html:not(.js) .pass-lang { display: none; }
 .btn.pass-id { min-height: 48px; }
 .pass-small { color: var(--cream-70); font-size: 0.95rem; line-height: 1.6; margin-top: 1rem; }
 .pass-small a { color: var(--marigold); text-decoration: underline; text-underline-offset: 3px; }
+.pass-id-line { margin: 0 0 0.9rem; color: var(--cream-70); font-size: 1.05rem; }
+.pass-id-line a { color: var(--marigold); text-decoration: underline; text-underline-offset: 4px; }
+.pass-book-card { border: 1px solid var(--marigold); background: var(--void-2); padding: clamp(1.6rem, 3vw, 2.6rem); }
+.pass-book-card h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); color: var(--cream); margin: 0 0 0.4rem; }
+.pass-book-card .btn.pass-book { min-height: 76px; font-size: 1.3rem; margin-top: 1rem; }
+.pass-book-card .pass-small { margin: 1rem 0 0; }
 /* timetable: light, hairline dividers */
 .pass-week { margin-top: clamp(2rem, 4vw, 3.2rem); }
 .pass-week h3 { font-size: 1.6rem; color: var(--cream); margin: 0; }
@@ -873,10 +871,6 @@ html:not(.js) .pass-lang { display: none; }
 }
 @media (max-width: 980px) { .pass-top { grid-template-columns: 1fr; } .pass-days { grid-template-columns: 1fr; } }
 @media (max-width: 699px) {
-  .pass-stepcards { grid-template-columns: 1fr; gap: 0.9rem; }
-  .pass-stepcard:first-child, .pass-stepcard:last-child { border-radius: 0; border-right: 1px solid var(--line); }
-  .pass-stepcard:last-child { border-right-color: var(--marigold); }
-  .pass-stepcard:first-child::after { content: "↓"; left: 2.6rem; top: auto; bottom: -1.45rem; transform: none; }
   .pass-tiles li { min-height: 8.5rem; padding: 1.1rem 1rem; }
   .pass-ladder li { min-width: 0; padding-right: 0.9rem; margin-right: 1.2rem; }
   .pass-day li { grid-template-columns: 5.6rem 1fr; }
