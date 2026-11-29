@@ -889,3 +889,7 @@ html:not(.js) .pass-lang { display: none; }
 .pass-notinc { margin-top: 1.6rem; max-width: 46rem; }
 .pass-notinc .pi-not { margin-top: 0; margin-bottom: 0.6rem; }
 /* PASS:END */
+/* page-wide language switch (header). Pill look comes from .pass-lang */
+.lang-switch { margin-right: 0.3rem; }
+.lang-switch button { min-width: 40px; padding: 0 0.7rem; }
+@media (max-width: 699px) { .lang-switch button { min-width: 38px; min-height: 40px; padding: 0 0.55rem; } .site-nav > div > .btn-gold { display: none; } }

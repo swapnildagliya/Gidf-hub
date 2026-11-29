@@ -164,8 +164,11 @@
     lb.className = 'lightbox';
     lb.setAttribute('role', 'dialog');
     lb.setAttribute('aria-modal', 'true');
-    lb.setAttribute('aria-label', 'Image viewer');
-    lb.innerHTML = '<button class="lb-close" aria-label="Close">✕</button><img alt=""><p class="lb-cap"></p>';
+    const LBL = { en: ['Image viewer', 'Close'], nl: ['Afbeeldingsviewer', 'Sluiten'], fr: ['Visionneuse d’images', 'Fermer'] };
+    const lbl = () => LBL[document.documentElement.lang] || LBL.en;
+    lb.setAttribute('aria-label', lbl()[0]);
+    lb.innerHTML = '<button class="lb-close" aria-label="' + lbl()[1] + '">✕</button><img alt=""><p class="lb-cap"></p>';
+    document.addEventListener('gidf:lang', () => { lb.setAttribute('aria-label', lbl()[0]); const cb = lb.querySelector('.lb-close'); if (cb) cb.setAttribute('aria-label', lbl()[1]); });
     document.body.appendChild(lb);
     const lbImg = $('img', lb), lbCap = $('.lb-cap', lb), lbClose = $('.lb-close', lb);
     let lastTrigger = null;
