@@ -733,13 +733,13 @@ section > .container, section > .container-wide { position: relative; z-index: 1
 .pt:focus-visible { outline: none; } .pt:focus-visible .pt-photo { outline: 2px solid var(--marigold); outline-offset: 4px; }
 .pt-cap { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
 .pt-cap > b { font: 500 1.3rem/1.2 var(--font-display); text-wrap: balance; }
-.pt-cap > i { font: 400 0.95rem/1.35 var(--font-body); font-style: normal; color: var(--cream-70); text-wrap: balance; }
+.pt-cap > i { font: 400 0.95rem/1.35 var(--font-body); font-style: normal; color: var(--cream-70); text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
 .pt-cap > em { padding-top: 0.35rem; font: 700 0.75rem/1 var(--font-body); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--marigold); } /* dq-allow: label under 14px, D-060 */
 @media (hover: hover) { .pt:hover .pt-photo { border-color: var(--marigold); } .pt:hover .pt-photo img { transform: scale(1.05); } }
 .faculty-credits { text-align: center; margin: 2rem auto 0; max-width: 60rem; font-size: 0.8rem; color: var(--cream-55); }
-@media (max-width: 700px) { .pgrid { gap: 1.6rem 1rem; } .pt { flex: 0 1 calc(33.333% - 0.7rem); gap: 0.6rem; } .pt-photo { width: 100%; } .pt-cap > b { font-size: 1rem; } .pt-cap > i { font-size: 0.875rem; } .pt-cap > em { font-size: 0.75rem; } } /* dq-allow: phone labels, D-060 */
+@media (max-width: 700px) { .pgrid { gap: 1.6rem 1rem; } .pt { flex: 0 1 calc(33.333% - 0.7rem); min-width: 0; gap: 0.6rem; } .pt-cap { width: 100%; min-width: 0; } .pt-photo { width: 100%; } .pt-cap > b { font-size: 1rem; } .pt-cap > i { font-size: 0.875rem; } .pt-cap > em { font-size: 0.75rem; } } /* dq-allow: phone labels, D-060 */
 .faculty-more { text-align: center; margin: 1.8rem auto 0; max-width: none; font-size: 1.1rem; color: var(--cream-70); }
-.faculty-more a { color: var(--marigold); text-decoration: underline; text-underline-offset: 4px; }
+.faculty-more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--marigold); text-decoration: underline; text-underline-offset: 4px; }
 /* dialog: fade + slight lift (220 ms), backdrop fades; close reverses (display/overlay transition keeps it painted while leaving) */
 .faculty-dialog { margin: auto; border: 1px solid var(--line); border-radius: 0; background: var(--void-2); color: var(--cream); padding: 0; width: min(56rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain;
   opacity: 0; transform: translateY(12px) scale(0.985);
