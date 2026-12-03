@@ -84,6 +84,23 @@
 }
 </script>
 
+<style id="festival-migration-styles">
+.hero-partners{display:flex;flex-wrap:wrap;gap:.22rem 1.15rem;margin:.75rem 0 0;font-size:clamp(.875rem,1.35vw,.96rem);line-height:1.55;color:var(--cream)}
+.hero-partners span,.hero-partners a{min-width:0}
+.hero-partners a{text-decoration:underline;text-underline-offset:.2em;color:inherit}
+.hero-partners a:hover,.hero-partners a:focus-visible{color:var(--marigold)}
+.gidf-migrated-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2vw,1.3rem);margin-top:1.8rem}
+.gidf-tradition .bezel-core{padding:1.2rem 1.3rem;height:100%}
+.gidf-migrated-grid h3{margin:0;color:var(--cream);font-size:clamp(1.25rem,2vw,1.5rem)}
+.gidf-migrated-grid p{margin:.5rem 0 0;color:var(--cream-70);font-size:.95rem;line-height:1.55}
+.gidf-clip{min-width:0;margin:0;overflow:hidden;border:1px solid var(--line,rgba(250,246,238,.18));border-radius:1rem}
+.gidf-clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0e0b08}
+.gidf-clip figcaption{padding:.95rem 1.05rem 1.1rem}
+.gidf-clip-description{position:absolute;width:1px;height:1px;margin:-1px!important;padding:0;border:0;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+.gidf-clip video:focus-visible{outline:2px solid var(--marigold);outline-offset:-3px}
+@media(max-width:850px){.gidf-migrated-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}}
+@media(max-width:520px){.hero-partners{gap:.15rem .8rem}.gidf-migrated-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -107,6 +124,10 @@
   <div class="hero-content"><div class="container-wide">
     <h1 class="rv" style="--rv-d:80ms">Gent India<br>Dans <span class="font-italic" style="color:var(--marigold)">Festival</span></h1>
     <p class="rv font-display hero-ed" style="--rv-d:220ms;font-size:clamp(1.7rem,3.4vw,2.7rem);color:var(--marigold);margin-top:1.2rem;letter-spacing:-0.01em" data-nl="Editie Vijf&lt;span class=&quot;sep&quot;&gt; · &lt;/span&gt;&lt;span class=&quot;hd&quot;&gt;7–9 mei 2027&lt;/span&gt;" data-fr="Cinquième édition&lt;span class=&quot;sep&quot;&gt; · &lt;/span&gt;&lt;span class=&quot;hd&quot;&gt;7–9 mai 2027&lt;/span&gt;">Edition Five<span class="sep"> · </span><span class="hd" data-nl="7–9 mei 2027" data-fr="7–9 mai 2027">7–9 May 2027</span></p>
+    <p class="rv hero-partners" style="--rv-d:290ms">
+      <span data-nl="Georganiseerd door &lt;a href=&quot;https://abcdans.com/&quot;&gt;ABC a bollywood company&lt;/a&gt;" data-fr="Organisé par &lt;a href=&quot;https://abcdans.com/&quot;&gt;ABC a bollywood company&lt;/a&gt;">Organised by <a href="https://abcdans.com/">ABC a bollywood company</a></span>
+      <span data-nl="Te gast bij &lt;a href=&quot;https://www.shoonyadance.com/&quot;&gt;Shoonya Dance Centre&lt;/a&gt;" data-fr="Accueilli au &lt;a href=&quot;https://www.shoonyadance.com/&quot;&gt;Shoonya Dance Centre&lt;/a&gt;">Hosted at <a href="https://www.shoonyadance.com/">Shoonya Dance Centre</a></span>
+    </p>
     <div class="rv hero-cta" style="--rv-d:360ms">
       <a class="btn btn-gold" href="#pass" data-nl="Bekijk pas, prijzen &amp; inschrijving&lt;span class=&quot;btn-orb&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M2 8h11M9 3.5 13.5 8 9 12.5&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;" data-fr="Voir le pass, les prix et la réservation&lt;span class=&quot;btn-orb&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M2 8h11M9 3.5 13.5 8 9 12.5&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;">See pass, prices &amp; booking<span class="btn-orb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></a>
     </div>
@@ -416,6 +437,69 @@
   </div>
 </section>
 
+
+<section class="section-tight" id="traditions" aria-labelledby="traditions-title">
+  <div class="container">
+    <h2 class="rv" id="traditions-title" data-nl="De kleine tradities" data-fr="Les petites traditions">The little traditions</h2>
+    <p class="lede rv" style="margin-top:1rem" data-nl="Een paar manieren waarop dansers op voorbije edities van GIDF tijd voor elkaar maakten." data-fr="Quelques façons dont les danseurs ont pris le temps de se retrouver lors des éditions précédentes du GIDF.">A few ways dancers have made time for one another at past editions of GIDF.</p>
+    <div class="gidf-migrated-grid">
+      <article class="bezel rv gidf-tradition"><div class="bezel-core">
+        <h3>Rise &amp; Riyaaz</h3>
+        <p data-nl="Een korte dansoefening in de ochtend om samen aan de dag te beginnen." data-fr="Une courte pratique de danse le matin pour commencer la journée ensemble.">A short morning dance practice to start the day together.</p>
+      </div></article>
+      <article class="bezel rv gidf-tradition"><div class="bezel-core">
+        <h3>Spill the Chai</h3>
+        <p data-nl="Een pauze voor chai, reflectie en een gesprek." data-fr="Une pause autour d’un chai pour prendre du recul et échanger.">A pause for chai, reflection and conversation.</p>
+      </div></article>
+      <article class="bezel rv gidf-tradition"><div class="bezel-core">
+        <h3>One Last Gupshup</h3>
+        <p data-nl="Een afsluitende kring om verhalen te delen, vragen te stellen en afscheid te nemen." data-fr="Un dernier cercle pour partager des histoires, poser des questions et se dire au revoir.">A closing circle to share stories, ask questions and say goodbye.</p>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" id="showcase" aria-labelledby="gala-highlights-title">
+  <div class="container">
+    <h2 class="rv" id="gala-highlights-title" data-nl="Hoogtepunten van het gala" data-fr="Les temps forts du gala">Gala highlights</h2>
+    <p class="lede rv" style="margin-top:1rem" data-nl="Bekijk korte fragmenten van optredens op eerdere GIDF-gala’s." data-fr="Découvrez de courts extraits des galas des éditions précédentes du GIDF.">Watch short performances from past GIDF galas.</p>
+    <div class="gidf-migrated-grid">
+      <figure class="gidf-clip rv">
+        <video controls playsinline preload="none" width="640" height="360" poster="https://abcdans.com/assets/media/showcase/colleena-rajasthani.jpg" aria-labelledby="gidf-clip-title-1" aria-describedby="gidf-clip-desc-1">
+          <source src="https://abcdans.com/assets/media/showcase/colleena-rajasthani.mp4" type="video/mp4">
+          <a href="https://abcdans.com/assets/media/showcase/colleena-rajasthani.mp4" data-nl="Open het fragment" data-fr="Ouvrir l’extrait">Open the clip</a>
+        </video>
+        <figcaption>
+          <h3 id="gidf-clip-title-1" data-nl="Rajasthani-volksdans" data-fr="Danse folklorique du Rajasthan">Rajasthani folk dance</h3>
+          <p>Colleena Shakti · GIDF 2026</p>
+          <p class="gidf-clip-description" id="gidf-clip-desc-1" data-nl="Colleena Shakti draait met haar rok in een volle cirkel." data-fr="Colleena Shakti tourne, sa jupe déployée en cercle.">Colleena Shakti spins with her skirt open in a full circle.</p>
+        </figcaption>
+      </figure>
+      <figure class="gidf-clip rv">
+        <video controls playsinline preload="none" width="640" height="360" poster="https://abcdans.com/assets/media/editions/reel-2024.jpg" aria-labelledby="gidf-clip-title-2" aria-describedby="gidf-clip-desc-2">
+          <source src="https://abcdans.com/assets/media/editions/reel-2024.mp4" type="video/mp4">
+          <a href="https://abcdans.com/assets/media/editions/reel-2024.mp4" data-nl="Open het fragment" data-fr="Ouvrir l’extrait">Open the clip</a>
+        </video>
+        <figcaption>
+          <h3 id="gidf-clip-title-2" data-nl="Kathak" data-fr="Kathak">Kathak</h3>
+          <p>Vanisha · GIDF 2024</p>
+          <p class="gidf-clip-description" id="gidf-clip-desc-2" data-nl="Vanisha danst kathak op het podium van Shoonya." data-fr="Vanisha danse le kathak sur la scène de Shoonya.">Vanisha performs Kathak on the Shoonya stage.</p>
+        </figcaption>
+      </figure>
+      <figure class="gidf-clip rv">
+        <video controls playsinline preload="none" width="640" height="360" poster="https://abcdans.com/assets/media/showcase/madhuri-medley.jpg" aria-labelledby="gidf-clip-title-3" aria-describedby="gidf-clip-desc-3">
+          <source src="https://abcdans.com/assets/media/showcase/madhuri-medley.mp4" type="video/mp4">
+          <a href="https://abcdans.com/assets/media/showcase/madhuri-medley.mp4" data-nl="Open het fragment" data-fr="Ouvrir l’extrait">Open the clip</a>
+        </video>
+        <figcaption>
+          <h3 id="gidf-clip-title-3" data-nl="Madhuri Medley" data-fr="Madhuri Medley">Madhuri Medley</h3>
+          <p data-nl="Bollywoodleerlingen &amp;amp; ABC · GIDF 2026" data-fr="Élèves de Bollywood et ABC · GIDF 2026">Bollywood students &amp; ABC · GIDF 2026</p>
+          <p class="gidf-clip-description" id="gidf-clip-desc-3" data-nl="Bollywoodleerlingen en ABC draaien samen met wijd uitwaaierende rokken." data-fr="Les élèves de Bollywood et ABC tournent ensemble, les jupes déployées.">Bollywood students and ABC spin together, their skirts opening in circles.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
 <section class="section-tight" id="gallery">
   <div class="container"><div class="masonry"><button class="g-item rv" style="--rv-d:0ms" ><img src="assets/img/gidf/gallery/kalbeliya-swapnil-kalbeliya-stijn-dejonckheere-480.jpg" srcset="assets/img/gidf/gallery/kalbeliya-swapnil-kalbeliya-stijn-dejonckheere-480.jpg 480w, assets/img/gidf/kalbeliya-swapnil-kalbeliya-stijn-dejonckheere.jpg 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 30vw" data-full="assets/img/gidf/kalbeliya-swapnil-kalbeliya-stijn-dejonckheere.jpg" alt="Kalbeliya on the GIDF floor — photo Stijn Dejonckheere" data-i18n-attrs="alt" data-nl-alt="Kalbeliya op de GIDF-dansvloer, foto Stijn Dejonckheere" data-fr-alt="Kalbeliya sur le plancher du GIDF, photo Stijn Dejonckheere" loading="lazy" decoding="async" width="800" height="1200"></button><button class="g-item rv" style="--rv-d:100ms" ><img src="assets/img/gidf/gallery/vanisha-kathak-pc-stijn-dejonckheere-480.jpg" srcset="assets/img/gidf/gallery/vanisha-kathak-pc-stijn-dejonckheere-480.jpg 480w, assets/img/gidf/gallery/vanisha-kathak-pc-stijn-dejonckheere-800.jpg 800w, assets/img/gidf/vanisha-kathak-pc-stijn-dejonckheere.jpg 933w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 30vw" data-full="assets/img/gidf/vanisha-kathak-pc-stijn-dejonckheere.jpg" alt="Kathak at the gala, 2024 — photo Stijn Dejonckheere" data-i18n-attrs="alt" data-nl-alt="Kathak tijdens het gala, 2024, foto Stijn Dejonckheere" data-fr-alt="Kathak lors du gala, 2024, photo Stijn Dejonckheere" loading="lazy" decoding="async" width="933" height="1400"></button><button class="g-item rv" style="--rv-d:200ms" ><img src="assets/img/gidf/gallery/aakansha-bollypop-kalbeliya-pc-stijn-dejonckheere-480.jpg" srcset="assets/img/gidf/gallery/aakansha-bollypop-kalbeliya-pc-stijn-dejonckheere-480.jpg 480w, assets/img/gidf/gallery/aakansha-bollypop-kalbeliya-pc-stijn-dejonckheere-800.jpg 800w, assets/img/gidf/gallery/aakansha-bollypop-kalbeliya-pc-stijn-dejonckheere-1200.jpg 1200w, assets/img/gidf/aakansha-bollypop-kalbeliya-pc-stijn-dejonckheere.jpg 1400w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 30vw" data-full="assets/img/gidf/aakansha-bollypop-kalbeliya-pc-stijn-dejonckheere.jpg" alt="BollyPop workshop — photo Stijn Dejonckheere" data-i18n-attrs="alt" data-nl-alt="BollyPop-workshop, foto Stijn Dejonckheere" data-fr-alt="Atelier BollyPop, photo Stijn Dejonckheere" loading="lazy" decoding="async" width="1400" height="933"></button><button class="g-item rv" style="--rv-d:300ms" ><img src="assets/img/gidf/gallery/gidf-2025-lavesh-closeup-480.jpg" srcset="assets/img/gidf/gallery/gidf-2025-lavesh-closeup-480.jpg 480w, assets/img/gidf/gallery/gidf-2025-lavesh-closeup-800.jpg 800w, assets/img/gidf/gidf-2025-lavesh-closeup.jpg 931w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 30vw" data-full="assets/img/gidf/gidf-2025-lavesh-closeup.jpg" alt="Bhangra at the GIDF gala — photo Stijn Dejonckheere" data-i18n-attrs="alt" data-nl-alt="Bhangra op het GIDF-gala, foto Stijn Dejonckheere" data-fr-alt="Bhangra au gala du GIDF, photo Stijn Dejonckheere" loading="lazy" decoding="async" width="931" height="1400"></button></div></div>
